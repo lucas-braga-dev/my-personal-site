@@ -1,0 +1,15 @@
+name: Validar CSVs
+
+# Roda a cada push: se algum CSV estiver fora do formato, o push fica
+# marcado com um X vermelho na aba Actions e você vê o que corrigir.
+on: [push]
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python3 scripts/validar-csv.py

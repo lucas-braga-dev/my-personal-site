@@ -1,0 +1,30 @@
+﻿LICENÇA DE USO PESSOAL E NÃO COMERCIAL
+© 2026 asher dev
+
+Você pode baixar, guardar, consultar e imprimir cópias dos conteúdos
+autorais deste site, como textos, fotos, ilustrações e materiais de aula,
+gratuitamente, para uso próprio e estudo individual. Preserve os créditos
+e os avisos de direitos autorais. Esta autorização é pessoal, não exclusiva
+e intransferível.
+
+Sem autorização prévia e por escrito do titular, é proibido:
+
+- vender, revender, alugar, licenciar ou monetizar os conteúdos, no todo
+  ou em parte, inclusive em versões adaptadas;
+- usá-los para fins comerciais diretos ou indiretos, inclusive em publicidade,
+  promoções, produtos, serviços, cursos pagos ou canais monetizados;
+- redistribuir, republicar ou disponibilizar cópias a terceiros, mesmo
+  gratuitamente, em versão original ou modificada.
+
+Você pode compartilhar o link para a página original.
+
+Esta licença não concede direitos de reutilização sobre o código do site
+ou dos projetos apresentados. Fontes, marcas, logotipos e outros materiais
+de terceiros seguem os termos dos respectivos titulares. Links externos
+não conferem direitos sobre o conteúdo de destino.
+
+Permanecem preservados os usos permitidos por lei e os direitos concedidos
+pelos termos aplicáveis da plataforma de hospedagem. Todos os demais
+direitos ficam reservados.
+
+Para solicitar outro uso, consulte a página de contato (links.html).

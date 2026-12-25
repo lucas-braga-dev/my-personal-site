@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>asher dev — sobre mim</title>
+<meta name="description" content="Quem é Asher Dev: desenvolvedor, professor e quase um eclético do conhecimento.">
+<meta name="theme-color" content="#f2c230">
+<link rel="preload" href="./fontes/archivo-100900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fontes/spacemono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/fontes.css">
+<link rel="preload" href="./dados/sobre.csv" as="fetch" crossorigin>
+<link rel="preload" href="./dados/fotos.csv" as="fetch" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+<script>
+  (function () {
+    var salvo = localStorage.getItem("tema");
+    var prefereEscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+    if (salvo === "escuro" || (!salvo && prefereEscuro)) {
+      document.documentElement.dataset.tema = "escuro";
+    }
+  })();
+</script>
+</head>
+<body data-pagina="sobre">
+
+<header class="topo">
+  <a class="topo__marca" href="./index.html">asher.dev</a>
+  <nav class="topo__nav" aria-label="Navegação principal">
+    <a href="./sobre.html" aria-current="page">sobre</a>
+    <a class="oculto" href="./fotos.html">fotos</a>
+    <a href="./projetos.html">projetos</a>
+    <a href="./ensino.html">ensino</a>
+    <a href="./links.html">links</a>
+  </nav>
+  <button class="tema-toggle" id="tema-toggle" type="button"
+          aria-label="Alternar entre modo claro e escuro" aria-pressed="false">
+    <svg class="icone-sol" viewBox="0 0 24 24" width="20" height="20" fill="none"
+         stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5"/>
+      <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+    </svg>
+    <svg class="icone-lua" viewBox="0 0 24 24" width="20" height="20" fill="none"
+         stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+  <div class="carregando" id="carregando" role="status" aria-live="polite">
+    <span class="carregando__quadrado" aria-hidden="true"></span>
+    <span>carregando...</span>
+  </div>
+  <section class="secao">
+    <div class="secao__cabecalho">
+      <p class="secao__rotulo">// sobre mim</p>
+      <h2 class="secao__titulo">Quem sou eu</h2>
+    </div>
+    <div class="grade" id="grade-sobre"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>© asher dev — <a href="./LICENSE.txt">Uso pessoal e não comercial</a></p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>
