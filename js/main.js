@@ -47,7 +47,7 @@ async function carregarCSV(nome) {
 // etiquetas = separadas por vírgula
 // acoes = itens separados por vírgula, cada um no formato texto|url|estilo
 // imagem = opcional, caminho de um arquivo da pasta imagens/
-function linhaParaCartao([tema, titulo, descricao, etiquetas, acoes, imagem]) {
+function linhaParaCartao([tema, titulo, descricao, etiquetas, acoes, imagem, alt]) {
   return {
     tema: (tema || "claro").trim(),
     titulo: (titulo || "").trim(),
@@ -57,7 +57,8 @@ function linhaParaCartao([tema, titulo, descricao, etiquetas, acoes, imagem]) {
       const [texto, url, estilo] = a.split("|").map(p => p.trim());
       return { texto, url, estilo: estilo || "escuro" };
     }),
-    imagem: (imagem || "").trim()
+    imagem: (imagem || "").trim(),
+    alt: alt === undefined ? "Arte de " + titulo : alt.trim()
   };
 }
 
@@ -109,7 +110,7 @@ function criarCartao(item) {
   // etiquetas e botões em linhas exclusivas abaixo
   const meio = item.imagem
     ? `<div class="cartao__meio">
-        <img class="cartao__imagem" src="${item.imagem}" alt="arte de ${item.titulo}" loading="lazy">
+        <img class="cartao__imagem" src="${item.imagem}" alt="${item.alt}" loading="lazy">
         <p class="cartao__desc">${item.descricao}</p>
       </div>`
     : `<p class="cartao__desc">${item.descricao}</p>`;
@@ -206,12 +207,10 @@ function criarModalAula() {
     <h3 class="modal-aula__titulo" id="modal-aula-titulo"></h3>
     <p class="modal-aula__desc" id="modal-aula-desc"></p>
     <div class="modal-aula__acoes" id="modal-aula-acoes"></div>
-    <button class="botao botao--claro modal-aula__fechar" type="button" id="modal-aula-fechar">fechar ×</button>
   `;
   document.body.appendChild(dialog);
 
-  dialog.querySelector("#modal-aula-fechar").addEventListener("click", () => dialog.close());
-  // clique no fundo escuro também fecha
+  // Além do Esc nativo do dialog, o clique no fundo fecha a aula.
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
   return dialog;

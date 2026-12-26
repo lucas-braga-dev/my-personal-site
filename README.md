@@ -56,7 +56,18 @@ funciona, desde que o separador regional seja `;`).
 
 A primeira linha de cada arquivo é o cabeçalho — mantenha-a.
 
-**dados/projetos.csv** (sobre.csv é igual, mas sem a coluna `imagem`)
+**dados/sobre.csv**
+
+```
+tema;titulo;descricao;etiquetas;acoes;imagem;alt
+```
+
+A coluna `alt` descreve a foto para leitores de tela. As fotos de
+[trabalho](https://www.pexels.com/photo/3184291/) e
+[ensino](https://www.pexels.com/photo/261909/) seguem a
+[licença do Pexels](https://www.pexels.com/license/).
+
+**dados/projetos.csv**
 ```
 tema;titulo;descricao;etiquetas;acoes;imagem
 ```

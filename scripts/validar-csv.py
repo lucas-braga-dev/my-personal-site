@@ -12,7 +12,7 @@ PASTA = Path(__file__).resolve().parent.parent / "dados"
 # arquivo -> número de colunas esperado
 ESQUEMAS = {
     "noticias.csv": 5,   # kicker;titulo;resumo;url;tema
-    "sobre.csv": 5,      # tema;titulo;descricao;etiquetas;acoes
+    "sobre.csv": 7,      # tema;titulo;descricao;etiquetas;acoes;imagem;alt
     "projetos.csv": 6,   # tema;titulo;descricao;etiquetas;acoes;imagem
     "ensino.csv": 5,     # curso;disciplina;aula;descricao;materiais
     "links.csv": 4,      # rede;usuario;url;logo
