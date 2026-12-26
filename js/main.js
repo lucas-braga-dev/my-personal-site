@@ -395,10 +395,19 @@ async function iniciar() {
     }
 
     if (PAGINA === "home") {
-      const hoje = new Date().toLocaleDateString("pt-BR", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-      });
-      document.getElementById("data-edicao").textContent = hoje;
+      // Mantém a data do HTML se o servidor não informar a última modificação.
+      fetch(location.href, { method: "HEAD" })
+        .then(res => {
+          const valor = res.ok && res.headers.get("Last-Modified");
+          if (!valor || Number.isNaN(Date.parse(valor))) return;
+          const data = new Date(valor).toLocaleDateString("pt-BR", {
+            timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", year: "numeric"
+          });
+          const elemento = document.getElementById("data-edicao");
+          elemento.textContent = data;
+          elemento.dateTime = data.split("/").reverse().join("-");
+        })
+        .catch(() => {});
 
       let noticias = linhasDaPagina.map(([kicker, titulo, resumo, url, tema]) => ({
         kicker: (kicker || "").trim(), titulo: (titulo || "").trim(),
